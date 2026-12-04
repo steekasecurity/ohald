@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ohlad-mcp"
+version = "0.1.0"
+description = "Ohlad Model Context Protocol (MCP) Server by Steeka Security"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Steeka Security", email = "paul@steekasecurity.com" }]
+maintainers = [{ name = "Steeka Security", email = "paul@steekasecurity.com" }]
+dependencies = [
+    "mcp>=1.2.0",
+    "ohlad",
+]
+
+[project.urls]
+Homepage = "https://steekasecurity.com/"
+Repository = "https://github.com/steekasecurity/ohlad"
+
+[project.scripts]
+ohlad-mcp = "ohlad_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ohlad_mcp*"]

@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ohlad"
+version = "0.1.0"
+description = "Ohlad Security Analyst CLI by Steeka Security for Access Reviews, Onboarding, Offboarding, and Connectors"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Steeka Security", email = "paul@steekasecurity.com" }]
+maintainers = [{ name = "Steeka Security", email = "paul@steekasecurity.com" }]
+dependencies = [
+    "typer>=0.12.0",
+    "requests>=2.32.0",
+    "rich>=13.7.0",
+    "PyYAML>=6.0.1",
+    "keyring>=25.0.0",
+]
+
+[project.urls]
+Homepage = "https://steekasecurity.com/"
+Repository = "https://github.com/steekasecurity/ohlad"
+
+[project.scripts]
+ohlad = "ohlad.main:app"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ohlad*"]
