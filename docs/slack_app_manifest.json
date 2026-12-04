@@ -1,0 +1,71 @@
+{
+    "display_information": {
+        "name": "Ohlad Access Bot",
+        "description": "Access Review and Slack Evidence Assistant by Steeka Security",
+        "background_color": "#0c0f15"
+    },
+    "features": {
+        "app_home": {
+            "messages_tab_enabled": true,
+            "messages_tab_read_only_enabled": false
+        },
+        "bot_user": {
+            "display_name": "Ohlad Bot",
+            "always_online": true
+        },
+        "slash_commands": [
+            {
+                "command": "/access-review",
+                "url": "https://your-ohlad-domain.example.com/api/webhooks/slack/interactions/",
+                "description": "Start an access review",
+                "usage_hint": "[Campaign Name]"
+            },
+            {
+                "command": "/access-status",
+                "url": "https://your-ohlad-domain.example.com/api/webhooks/slack/interactions/",
+                "description": "Check pending reviews and non-responders"
+            },
+            {
+                "command": "/access-history",
+                "url": "https://your-ohlad-domain.example.com/api/webhooks/slack/interactions/",
+                "description": "View recent access review cycles"
+            }
+        ]
+    },
+    "oauth_config": {
+        "scopes": {
+            "bot": [
+                "channels:read",
+                "channels:history",
+                "chat:write",
+                "files:read",
+                "files:write",
+                "groups:read",
+                "groups:history",
+                "im:history",
+                "mpim:history",
+                "commands",
+                "users:read",
+                "users:read.email",
+                "team:read"
+            ]
+        }
+    },
+    "settings": {
+        "event_subscriptions": {
+            "request_url": "https://your-ohlad-domain.example.com/api/webhooks/slack/",
+            "bot_events": [
+                "message.channels",
+                "message.groups",
+                "message.im"
+            ]
+        },
+        "interactivity": {
+            "is_enabled": true,
+            "request_url": "https://your-ohlad-domain.example.com/api/webhooks/slack/interactions/"
+        },
+        "org_deploy_enabled": false,
+        "socket_mode_enabled": false,
+        "token_rotation_enabled": false
+    }
+}
