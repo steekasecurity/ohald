@@ -1,0 +1,22 @@
+version: "2"
+
+tunnels:
+  ohlad-backend:
+    proto: http
+    addr: 8000
+    # Secure the tunnel itself with basic auth if needed (optional for Slack but good for security)
+    # auth: "admin:securepassword"
+    
+    # Restrict to Slack's IP ranges if you want maximum security (requires ngrok pro)
+    # ip_restriction:
+    #   allow: ["3.23.119.0/24", "3.145.253.0/24"] # Example Slack IP ranges
+    
+    # We enforce HTTPS for the webhook receiver
+    schemes:
+      - https
+    
+    # Inspect incoming requests for debugging
+    inspect: true
+
+    # Ensure we use a predictable hostname if you have a static domain
+    # hostname: your-ohlad-demo.ngrok-free.app

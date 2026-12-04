@@ -1,0 +1,50 @@
+# Environments & Secrets
+.env
+.env.*
+!.env.example
+!deploy/.env.prod.example
+!frontend/.env.development
+backend/.env
+venv/
+backend/venv/
+frontend/node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+.cache/
+
+# Python Packaging & Testing Caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+nosetests.xml
+coverage.xml
+*.cover
+*.log
+
+# Generated Reports, SBOMs & Local Databases
+db.sqlite3
+db.sqlite3-journal
+backend/bom.json
+backend/*_report_*.csv
+schema_test.yml
+
+*.mp4
+
+# OS and IDE Configurations
+.DS_Store
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
