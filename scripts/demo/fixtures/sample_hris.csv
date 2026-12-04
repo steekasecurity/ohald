@@ -1,0 +1,16 @@
+email,name,status,department,title,role
+paul@ohlad.demo,Paul S.,Active,Executive,CEO / Founder,Executive
+alice@ohlad.demo,Alice Smith,Active,Engineering,Senior Software Engineer,Engineer
+bob@ohlad.demo,Bob Jones,Active,Sales,Account Executive,User
+charlie@ohlad.demo,Charlie Brown,Terminated,Engineering,DevOps Engineer,Engineer
+dana@ohlad.demo,Dana White,Active,HR,People Ops Manager,Admin
+eric@ohlad.demo,Eric Cartman,Active,Finance,Controller,User
+frank@ohlad.demo,Frank Castle,Active,Security,Security Analyst,Auditor
+grace@ohlad.demo,Grace Hopper,Active,Engineering,CTO,Executive
+heidi@ohlad.demo,Heidi Klum,Active,Marketing,Marketing Director,User
+ivan@ohlad.demo,Ivan Drago,Active,Product,Product Manager,User
+judy@ohlad.demo,Judy Hopps,Active,Legal,General Counsel,User
+ken@ohlad.demo,Ken Masters,Active,Engineering,Frontend Lead,Engineer
+leo@ohlad.demo,Leo DiCaprio,Terminated,Sales,Regional Manager,User
+mia@ohlad.demo,Mia Wallace,Active,Product,UI/UX Designer,User
+ned@ohlad.demo,Ned Stark,Terminated,Operations,Operations Director,User

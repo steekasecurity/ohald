@@ -1,0 +1,4912 @@
+openapi: 3.0.3
+info:
+  title: Ohlad Access Review & Provisioning API
+  version: 1.0.0
+  description: Continuous Access Governance, Real-Time Connector Studio & JML Provisioning
+    Platform
+paths:
+  /api/accounts/:
+    get:
+      operationId: accounts_list
+      description: ViewSet for managing child cloud/SaaS accounts under a System.
+      tags:
+      - accounts
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SystemAccount'
+          description: ''
+    post:
+      operationId: accounts_create
+      description: ViewSet for managing child cloud/SaaS accounts under a System.
+      tags:
+      - accounts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SystemAccount'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SystemAccount'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SystemAccount'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SystemAccount'
+          description: ''
+  /api/accounts/{id}/:
+    get:
+      operationId: accounts_retrieve
+      description: ViewSet for managing child cloud/SaaS accounts under a System.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this system account.
+        required: true
+      tags:
+      - accounts
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SystemAccount'
+          description: ''
+    put:
+      operationId: accounts_update
+      description: ViewSet for managing child cloud/SaaS accounts under a System.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this system account.
+        required: true
+      tags:
+      - accounts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SystemAccount'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SystemAccount'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SystemAccount'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SystemAccount'
+          description: ''
+    patch:
+      operationId: accounts_partial_update
+      description: ViewSet for managing child cloud/SaaS accounts under a System.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this system account.
+        required: true
+      tags:
+      - accounts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedSystemAccount'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedSystemAccount'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedSystemAccount'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SystemAccount'
+          description: ''
+    delete:
+      operationId: accounts_destroy
+      description: ViewSet for managing child cloud/SaaS accounts under a System.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this system account.
+        required: true
+      tags:
+      - accounts
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/ask/:
+    post:
+      operationId: ask_create
+      description: ViewSet for natural-language governance reasoning.
+      tags:
+      - ask
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          description: No response body
+  /api/auditlogs/:
+    get:
+      operationId: auditlogs_list
+      description: Read-only ViewSet for viewing and cryptographically verifying audit
+        logs.
+      tags:
+      - auditlogs
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AuditLog'
+          description: ''
+  /api/auditlogs/{id}/:
+    get:
+      operationId: auditlogs_retrieve
+      description: Read-only ViewSet for viewing and cryptographically verifying audit
+        logs.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this audit log.
+        required: true
+      tags:
+      - auditlogs
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuditLog'
+          description: ''
+  /api/auditlogs/verify/:
+    get:
+      operationId: auditlogs_verify_retrieve
+      description: Verify integrity of the active tenant's SHA-256 hash-chained audit
+        ledger.
+      tags:
+      - auditlogs
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuditLog'
+          description: ''
+  /api/auth/config/:
+    get:
+      operationId: auth_config_retrieve
+      description: Public endpoint returning active appliance login methods (Password,
+        TOTP, OIDC).
+      tags:
+      - auth
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/auth/device/authorize/:
+    post:
+      operationId: auth_device_authorize_create
+      description: 'Step 1: CLI requests authorization codes.'
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/auth/device/token/:
+    post:
+      operationId: auth_device_token_create
+      description: 'Step 2: CLI polls for JWT token after user authorizes (atomic
+        single-redemption).'
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/auth/device/verify/:
+    post:
+      operationId: auth_device_verify_create
+      description: 'Step 3: Authenticated active user enters user_code in browser
+        to authorize CLI.'
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/auth/oidc/authorize/:
+    get:
+      operationId: auth_oidc_authorize_retrieve
+      description: Generate signed OIDC authorization redirect URL for the configured
+        IdP.
+      tags:
+      - auth
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/auth/oidc/callback/:
+    post:
+      operationId: auth_oidc_callback_create
+      description: Verify OIDC callback state/code and issue session JWT + HttpOnly
+        refresh cookie.
+      tags:
+      - auth
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/campaign-schedules/:
+    get:
+      operationId: campaign_schedules_list
+      description: ViewSet for automated recurring review campaign schedules.
+      tags:
+      - campaign-schedules
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CampaignSchedule'
+          description: ''
+    post:
+      operationId: campaign_schedules_create
+      description: ViewSet for automated recurring review campaign schedules.
+      tags:
+      - campaign-schedules
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CampaignSchedule'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CampaignSchedule'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CampaignSchedule'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CampaignSchedule'
+          description: ''
+  /api/campaign-schedules/{id}/:
+    get:
+      operationId: campaign_schedules_retrieve
+      description: ViewSet for automated recurring review campaign schedules.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this campaign schedule.
+        required: true
+      tags:
+      - campaign-schedules
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CampaignSchedule'
+          description: ''
+    put:
+      operationId: campaign_schedules_update
+      description: ViewSet for automated recurring review campaign schedules.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this campaign schedule.
+        required: true
+      tags:
+      - campaign-schedules
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CampaignSchedule'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CampaignSchedule'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CampaignSchedule'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CampaignSchedule'
+          description: ''
+    patch:
+      operationId: campaign_schedules_partial_update
+      description: ViewSet for automated recurring review campaign schedules.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this campaign schedule.
+        required: true
+      tags:
+      - campaign-schedules
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCampaignSchedule'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCampaignSchedule'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCampaignSchedule'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CampaignSchedule'
+          description: ''
+    delete:
+      operationId: campaign_schedules_destroy
+      description: ViewSet for automated recurring review campaign schedules.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this campaign schedule.
+        required: true
+      tags:
+      - campaign-schedules
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/campaigns/:
+    get:
+      operationId: campaigns_list
+      description: ViewSet for access review campaigns, completion, and SOC2 evidence
+        exports.
+      tags:
+      - campaigns
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Campaign'
+          description: ''
+    post:
+      operationId: campaigns_create
+      description: ViewSet for access review campaigns, completion, and SOC2 evidence
+        exports.
+      tags:
+      - campaigns
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Campaign'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Campaign'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Campaign'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Campaign'
+          description: ''
+  /api/campaigns/{id}/:
+    get:
+      operationId: campaigns_retrieve
+      description: ViewSet for access review campaigns, completion, and SOC2 evidence
+        exports.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this campaign.
+        required: true
+      tags:
+      - campaigns
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Campaign'
+          description: ''
+    put:
+      operationId: campaigns_update
+      description: ViewSet for access review campaigns, completion, and SOC2 evidence
+        exports.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this campaign.
+        required: true
+      tags:
+      - campaigns
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Campaign'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Campaign'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Campaign'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Campaign'
+          description: ''
+    patch:
+      operationId: campaigns_partial_update
+      description: ViewSet for access review campaigns, completion, and SOC2 evidence
+        exports.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this campaign.
+        required: true
+      tags:
+      - campaigns
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCampaign'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCampaign'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCampaign'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Campaign'
+          description: ''
+    delete:
+      operationId: campaigns_destroy
+      description: ViewSet for access review campaigns, completion, and SOC2 evidence
+        exports.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this campaign.
+        required: true
+      tags:
+      - campaigns
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/campaigns/{id}/approve_all/:
+    post:
+      operationId: campaigns_approve_all_create
+      description: ViewSet for access review campaigns, completion, and SOC2 evidence
+        exports.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this campaign.
+        required: true
+      tags:
+      - campaigns
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Campaign'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Campaign'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Campaign'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Campaign'
+          description: ''
+  /api/campaigns/{id}/complete/:
+    post:
+      operationId: campaigns_complete_create
+      description: ViewSet for access review campaigns, completion, and SOC2 evidence
+        exports.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this campaign.
+        required: true
+      tags:
+      - campaigns
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Campaign'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Campaign'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Campaign'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Campaign'
+          description: ''
+  /api/campaigns/{id}/download_evidence_pack/:
+    get:
+      operationId: campaigns_download_evidence_pack_retrieve
+      description: ViewSet for access review campaigns, completion, and SOC2 evidence
+        exports.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this campaign.
+        required: true
+      tags:
+      - campaigns
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Campaign'
+          description: ''
+  /api/campaigns/{id}/report/:
+    get:
+      operationId: campaigns_report_retrieve
+      description: ViewSet for access review campaigns, completion, and SOC2 evidence
+        exports.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this campaign.
+        required: true
+      tags:
+      - campaigns
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Campaign'
+          description: ''
+  /api/campaigns/start/:
+    post:
+      operationId: campaigns_start_create
+      description: ViewSet for access review campaigns, completion, and SOC2 evidence
+        exports.
+      tags:
+      - campaigns
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Campaign'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Campaign'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Campaign'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Campaign'
+          description: ''
+  /api/deprovisioning/:
+    get:
+      operationId: deprovisioning_list
+      description: Strong-gate read-only + action ViewSet for campaign revocations
+        with SoD checks.
+      tags:
+      - deprovisioning
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PendingDeprovisioning'
+          description: ''
+  /api/deprovisioning/{id}/:
+    get:
+      operationId: deprovisioning_retrieve
+      description: Strong-gate read-only + action ViewSet for campaign revocations
+        with SoD checks.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this pending deprovisioning.
+        required: true
+      tags:
+      - deprovisioning
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PendingDeprovisioning'
+          description: ''
+  /api/deprovisioning/{id}/approve/:
+    post:
+      operationId: deprovisioning_approve_create
+      description: Strong-gate read-only + action ViewSet for campaign revocations
+        with SoD checks.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this pending deprovisioning.
+        required: true
+      tags:
+      - deprovisioning
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PendingDeprovisioning'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PendingDeprovisioning'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PendingDeprovisioning'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PendingDeprovisioning'
+          description: ''
+  /api/deprovisioning/{id}/execute/:
+    post:
+      operationId: deprovisioning_execute_create
+      description: Strong-gate read-only + action ViewSet for campaign revocations
+        with SoD checks.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this pending deprovisioning.
+        required: true
+      tags:
+      - deprovisioning
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PendingDeprovisioning'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PendingDeprovisioning'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PendingDeprovisioning'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PendingDeprovisioning'
+          description: ''
+  /api/deprovisioning/{id}/reject/:
+    post:
+      operationId: deprovisioning_reject_create
+      description: Strong-gate read-only + action ViewSet for campaign revocations
+        with SoD checks.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this pending deprovisioning.
+        required: true
+      tags:
+      - deprovisioning
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PendingDeprovisioning'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PendingDeprovisioning'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PendingDeprovisioning'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PendingDeprovisioning'
+          description: ''
+  /api/discovered-systems/:
+    get:
+      operationId: discovered_systems_list
+      description: Read-only + ignore ViewSet for shadow systems discovered via cloud/SaaS
+        hubs.
+      tags:
+      - discovered-systems
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DiscoveredSystem'
+          description: ''
+  /api/discovered-systems/{id}/:
+    get:
+      operationId: discovered_systems_retrieve
+      description: Read-only + ignore ViewSet for shadow systems discovered via cloud/SaaS
+        hubs.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this discovered system.
+        required: true
+      tags:
+      - discovered-systems
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DiscoveredSystem'
+          description: ''
+  /api/discovered-systems/{id}/ignore/:
+    post:
+      operationId: discovered_systems_ignore_create
+      description: Read-only + ignore ViewSet for shadow systems discovered via cloud/SaaS
+        hubs.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this discovered system.
+        required: true
+      tags:
+      - discovered-systems
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DiscoveredSystem'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/DiscoveredSystem'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/DiscoveredSystem'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DiscoveredSystem'
+          description: ''
+  /api/drift-alerts/:
+    get:
+      operationId: drift_alerts_list
+      description: ViewSet for reviewing and resolving out-of-band privilege drift
+        alerts.
+      tags:
+      - drift-alerts
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DriftAlert'
+          description: ''
+  /api/drift-alerts/{id}/:
+    get:
+      operationId: drift_alerts_retrieve
+      description: ViewSet for reviewing and resolving out-of-band privilege drift
+        alerts.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this drift alert.
+        required: true
+      tags:
+      - drift-alerts
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DriftAlert'
+          description: ''
+    patch:
+      operationId: drift_alerts_partial_update
+      description: ViewSet for reviewing and resolving out-of-band privilege drift
+        alerts.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this drift alert.
+        required: true
+      tags:
+      - drift-alerts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedDriftAlert'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedDriftAlert'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedDriftAlert'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DriftAlert'
+          description: ''
+  /api/endpoints/:
+    get:
+      operationId: endpoints_retrieve
+      description: |-
+        An endpoint for the frontend to discover all API URLs.
+        This helps to decouple the frontend from hardcoded URL paths.
+      tags:
+      - endpoints
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/feature-flags/:
+    get:
+      operationId: feature_flags_retrieve
+      description: Returns typed appliance feature flags for the authenticated user.
+      tags:
+      - feature-flags
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/health/live/:
+    get:
+      operationId: health_live_retrieve
+      description: Lightweight liveness probe for container orchestrators.
+      tags:
+      - health
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/health/ready/:
+    get:
+      operationId: health_ready_retrieve
+      description: Readiness probe verifying database and Redis connectivity.
+      tags:
+      - health
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/lifecycle-actions/:
+    get:
+      operationId: lifecycle_actions_list
+      description: Read-only + gated action ViewSet for JML provisioning/deprovisioning
+        with SoD.
+      tags:
+      - lifecycle-actions
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/LifecycleAction'
+          description: ''
+  /api/lifecycle-actions/{id}/:
+    get:
+      operationId: lifecycle_actions_retrieve
+      description: Read-only + gated action ViewSet for JML provisioning/deprovisioning
+        with SoD.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this lifecycle action.
+        required: true
+      tags:
+      - lifecycle-actions
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LifecycleAction'
+          description: ''
+  /api/lifecycle-actions/{id}/approve/:
+    post:
+      operationId: lifecycle_actions_approve_create
+      description: Read-only + gated action ViewSet for JML provisioning/deprovisioning
+        with SoD.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this lifecycle action.
+        required: true
+      tags:
+      - lifecycle-actions
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LifecycleAction'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LifecycleAction'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LifecycleAction'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LifecycleAction'
+          description: ''
+  /api/lifecycle-actions/{id}/execute/:
+    post:
+      operationId: lifecycle_actions_execute_create
+      description: Read-only + gated action ViewSet for JML provisioning/deprovisioning
+        with SoD.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this lifecycle action.
+        required: true
+      tags:
+      - lifecycle-actions
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LifecycleAction'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LifecycleAction'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LifecycleAction'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LifecycleAction'
+          description: ''
+  /api/lifecycle-actions/{id}/reject/:
+    post:
+      operationId: lifecycle_actions_reject_create
+      description: Read-only + gated action ViewSet for JML provisioning/deprovisioning
+        with SoD.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this lifecycle action.
+        required: true
+      tags:
+      - lifecycle-actions
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LifecycleAction'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LifecycleAction'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LifecycleAction'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LifecycleAction'
+          description: ''
+  /api/lifecycle-actions/reconcile_tickets/:
+    post:
+      operationId: lifecycle_actions_reconcile_tickets_create
+      description: Poll tenant ITSM tickets and verify downstream remediation.
+      tags:
+      - lifecycle-actions
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LifecycleAction'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LifecycleAction'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LifecycleAction'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LifecycleAction'
+          description: ''
+  /api/organizations/:
+    get:
+      operationId: organizations_list
+      description: ViewSet for managing Organization settings with strict tenant and
+        admin RBAC.
+      tags:
+      - organizations
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Organization'
+          description: ''
+    post:
+      operationId: organizations_create
+      description: ViewSet for managing Organization settings with strict tenant and
+        admin RBAC.
+      tags:
+      - organizations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Organization'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Organization'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Organization'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Organization'
+          description: ''
+  /api/organizations/{id}/:
+    get:
+      operationId: organizations_retrieve
+      description: ViewSet for managing Organization settings with strict tenant and
+        admin RBAC.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this organization.
+        required: true
+      tags:
+      - organizations
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Organization'
+          description: ''
+    put:
+      operationId: organizations_update
+      description: ViewSet for managing Organization settings with strict tenant and
+        admin RBAC.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this organization.
+        required: true
+      tags:
+      - organizations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Organization'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Organization'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Organization'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Organization'
+          description: ''
+    patch:
+      operationId: organizations_partial_update
+      description: ViewSet for managing Organization settings with strict tenant and
+        admin RBAC.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this organization.
+        required: true
+      tags:
+      - organizations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedOrganization'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedOrganization'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedOrganization'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Organization'
+          description: ''
+    delete:
+      operationId: organizations_destroy
+      description: ViewSet for managing Organization settings with strict tenant and
+        admin RBAC.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this organization.
+        required: true
+      tags:
+      - organizations
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/policies/:
+    get:
+      operationId: policies_list
+      description: ViewSet for CISO Global Policies (admin-only writes, governance
+        reads).
+      tags:
+      - policies
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/GlobalPolicy'
+          description: ''
+    post:
+      operationId: policies_create
+      description: ViewSet for CISO Global Policies (admin-only writes, governance
+        reads).
+      tags:
+      - policies
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GlobalPolicy'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/GlobalPolicy'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/GlobalPolicy'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GlobalPolicy'
+          description: ''
+  /api/policies/{id}/:
+    get:
+      operationId: policies_retrieve
+      description: ViewSet for CISO Global Policies (admin-only writes, governance
+        reads).
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this global policy.
+        required: true
+      tags:
+      - policies
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GlobalPolicy'
+          description: ''
+    put:
+      operationId: policies_update
+      description: ViewSet for CISO Global Policies (admin-only writes, governance
+        reads).
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this global policy.
+        required: true
+      tags:
+      - policies
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GlobalPolicy'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/GlobalPolicy'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/GlobalPolicy'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GlobalPolicy'
+          description: ''
+    patch:
+      operationId: policies_partial_update
+      description: ViewSet for CISO Global Policies (admin-only writes, governance
+        reads).
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this global policy.
+        required: true
+      tags:
+      - policies
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedGlobalPolicy'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedGlobalPolicy'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedGlobalPolicy'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GlobalPolicy'
+          description: ''
+    delete:
+      operationId: policies_destroy
+      description: ViewSet for CISO Global Policies (admin-only writes, governance
+        reads).
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this global policy.
+        required: true
+      tags:
+      - policies
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/recommendations/:
+    get:
+      operationId: recommendations_list
+      description: Read-only + SoD-gated action ViewSet for access review recommendations.
+      tags:
+      - recommendations
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Recommendation'
+          description: ''
+  /api/recommendations/{id}/:
+    get:
+      operationId: recommendations_retrieve
+      description: Read-only + SoD-gated action ViewSet for access review recommendations.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this recommendation.
+        required: true
+      tags:
+      - recommendations
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Recommendation'
+          description: ''
+  /api/recommendations/{id}/approve/:
+    post:
+      operationId: recommendations_approve_create
+      description: Read-only + SoD-gated action ViewSet for access review recommendations.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this recommendation.
+        required: true
+      tags:
+      - recommendations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Recommendation'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Recommendation'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Recommendation'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Recommendation'
+          description: ''
+  /api/recommendations/{id}/downgrade/:
+    post:
+      operationId: recommendations_downgrade_create
+      description: Read-only + SoD-gated action ViewSet for access review recommendations.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this recommendation.
+        required: true
+      tags:
+      - recommendations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Recommendation'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Recommendation'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Recommendation'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Recommendation'
+          description: ''
+  /api/recommendations/{id}/reject/:
+    post:
+      operationId: recommendations_reject_create
+      description: Read-only + SoD-gated action ViewSet for access review recommendations.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this recommendation.
+        required: true
+      tags:
+      - recommendations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Recommendation'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Recommendation'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Recommendation'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Recommendation'
+          description: ''
+  /api/recommendations/{id}/revoke/:
+    post:
+      operationId: recommendations_revoke_create
+      description: Read-only + SoD-gated action ViewSet for access review recommendations.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this recommendation.
+        required: true
+      tags:
+      - recommendations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Recommendation'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Recommendation'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Recommendation'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Recommendation'
+          description: ''
+  /api/recommendations/batch-approve-verified/:
+    post:
+      operationId: recommendations_batch_approve_verified_create
+      description: Read-only + SoD-gated action ViewSet for access review recommendations.
+      tags:
+      - recommendations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Recommendation'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Recommendation'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Recommendation'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Recommendation'
+          description: ''
+  /api/recommendations/my_reviews/:
+    get:
+      operationId: recommendations_my_reviews_retrieve
+      description: Read-only + SoD-gated action ViewSet for access review recommendations.
+      tags:
+      - recommendations
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Recommendation'
+          description: ''
+  /api/systems/:
+    get:
+      operationId: systems_list
+      description: ViewSet for enterprise systems, Connector Studio, OAuth, and HRIS
+        CSV imports.
+      tags:
+      - systems
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/System'
+          description: ''
+    post:
+      operationId: systems_create
+      description: ViewSet for enterprise systems, Connector Studio, OAuth, and HRIS
+        CSV imports.
+      tags:
+      - systems
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/System'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/System'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/System'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/System'
+          description: ''
+  /api/systems/{id}/:
+    get:
+      operationId: systems_retrieve
+      description: ViewSet for enterprise systems, Connector Studio, OAuth, and HRIS
+        CSV imports.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this system.
+        required: true
+      tags:
+      - systems
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/System'
+          description: ''
+    put:
+      operationId: systems_update
+      description: ViewSet for enterprise systems, Connector Studio, OAuth, and HRIS
+        CSV imports.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this system.
+        required: true
+      tags:
+      - systems
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/System'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/System'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/System'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/System'
+          description: ''
+    patch:
+      operationId: systems_partial_update
+      description: ViewSet for enterprise systems, Connector Studio, OAuth, and HRIS
+        CSV imports.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this system.
+        required: true
+      tags:
+      - systems
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedSystem'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedSystem'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedSystem'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/System'
+          description: ''
+    delete:
+      operationId: systems_destroy
+      description: ViewSet for enterprise systems, Connector Studio, OAuth, and HRIS
+        CSV imports.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this system.
+        required: true
+      tags:
+      - systems
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/systems/{id}/assign_zoom_phone/:
+    post:
+      operationId: systems_assign_zoom_phone_create
+      description: Preview (`dry_run=true`) or assign an unassigned Zoom Phone DID
+        to a Zoom user.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this system.
+        required: true
+      tags:
+      - systems
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/System'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/System'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/System'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/System'
+          description: ''
+  /api/systems/{id}/clone_salesforce_user/:
+    post:
+      operationId: systems_clone_salesforce_user_create
+      description: Preview (`dry_run=true`) or execute (`dry_run=false`) Salesforce
+        user profile cloning.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this system.
+        required: true
+      tags:
+      - systems
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/System'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/System'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/System'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/System'
+          description: ''
+  /api/systems/{id}/discover_salesforce_user/:
+    get:
+      operationId: systems_discover_salesforce_user_retrieve
+      description: Discover all cloneable elements & entitlements assigned to a reference
+        Salesforce user.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this system.
+        required: true
+      tags:
+      - systems
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/System'
+          description: ''
+  /api/systems/{id}/import_hris_csv/:
+    post:
+      operationId: systems_import_hris_csv_create
+      description: Synchronously import an HRIS CSV export (Rippling default) and
+        trigger JML policies.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this system.
+        required: true
+      tags:
+      - systems
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/System'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/System'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/System'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/System'
+          description: ''
+  /api/systems/{id}/ingest/:
+    post:
+      operationId: systems_ingest_create
+      description: ViewSet for enterprise systems, Connector Studio, OAuth, and HRIS
+        CSV imports.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this system.
+        required: true
+      tags:
+      - systems
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/System'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/System'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/System'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/System'
+          description: ''
+  /api/systems/{id}/oauth_authorize/:
+    get:
+      operationId: systems_oauth_authorize_retrieve
+      description: ViewSet for enterprise systems, Connector Studio, OAuth, and HRIS
+        CSV imports.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this system.
+        required: true
+      tags:
+      - systems
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/System'
+          description: ''
+  /api/systems/{id}/request_slack_sync/:
+    post:
+      operationId: systems_request_slack_sync_create
+      description: ViewSet for enterprise systems, Connector Studio, OAuth, and HRIS
+        CSV imports.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this system.
+        required: true
+      tags:
+      - systems
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/System'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/System'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/System'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/System'
+          description: ''
+  /api/systems/{id}/submit_manual_evidence/:
+    post:
+      operationId: systems_submit_manual_evidence_create
+      description: Stage (or auto-approve) CSV/pasted user evidence for a DISCONNECTED
+        system from the UI.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this system.
+        required: true
+      tags:
+      - systems
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/System'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/System'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/System'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/System'
+          description: ''
+  /api/systems/{id}/sync/:
+    post:
+      operationId: systems_sync_create
+      description: ViewSet for enterprise systems, Connector Studio, OAuth, and HRIS
+        CSV imports.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this system.
+        required: true
+      tags:
+      - systems
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/System'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/System'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/System'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/System'
+          description: ''
+  /api/systems/{id}/test_connection/:
+    post:
+      operationId: systems_test_connection_create
+      description: ViewSet for enterprise systems, Connector Studio, OAuth, and HRIS
+        CSV imports.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this system.
+        required: true
+      tags:
+      - systems
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/System'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/System'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/System'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/System'
+          description: ''
+  /api/systems/{id}/upload_csv/:
+    post:
+      operationId: systems_upload_csv_create
+      description: ViewSet for enterprise systems, Connector Studio, OAuth, and HRIS
+        CSV imports.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this system.
+        required: true
+      tags:
+      - systems
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/System'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/System'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/System'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/System'
+          description: ''
+  /api/systems/{id}/workspace_alias_signature/:
+    get:
+      operationId: systems_workspace_alias_signature_retrieve
+      description: Manage HTML signature templates & stubbed Gmail Send-As + Directory
+        aliases on Google Workspace.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this system.
+        required: true
+      tags:
+      - systems
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/System'
+          description: ''
+    post:
+      operationId: systems_workspace_alias_signature_create
+      description: Manage HTML signature templates & stubbed Gmail Send-As + Directory
+        aliases on Google Workspace.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this system.
+        required: true
+      tags:
+      - systems
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/System'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/System'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/System'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/System'
+          description: ''
+  /api/systems/{id}/workspace_aliases/:
+    get:
+      operationId: systems_workspace_aliases_retrieve
+      description: List (`GET`), dry-run preview, add, or remove custom Google Workspace
+        aliases (`POST`).
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this system.
+        required: true
+      tags:
+      - systems
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/System'
+          description: ''
+    post:
+      operationId: systems_workspace_aliases_create
+      description: List (`GET`), dry-run preview, add, or remove custom Google Workspace
+        aliases (`POST`).
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this system.
+        required: true
+      tags:
+      - systems
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/System'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/System'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/System'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/System'
+          description: ''
+  /api/systems/generate_connector/:
+    post:
+      operationId: systems_generate_connector_create
+      description: Generate a declarative ConnectorManifest (and optional Python scaffold
+        / active System).
+      tags:
+      - systems
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/System'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/System'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/System'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/System'
+          description: ''
+  /api/systems/oauth_callback/:
+    post:
+      operationId: systems_oauth_callback_create
+      description: ViewSet for enterprise systems, Connector Studio, OAuth, and HRIS
+        CSV imports.
+      tags:
+      - systems
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/System'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/System'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/System'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/System'
+          description: ''
+  /api/systems/preview_connector/:
+    post:
+      operationId: systems_preview_connector_create
+      description: Dry-run preview a generated ConnectorManifest against live/test
+        credentials.
+      tags:
+      - systems
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/System'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/System'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/System'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/System'
+          description: ''
+  /api/systems/types/:
+    get:
+      operationId: systems_types_retrieve
+      description: ViewSet for enterprise systems, Connector Studio, OAuth, and HRIS
+        CSV imports.
+      tags:
+      - systems
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/System'
+          description: ''
+  /api/systems/upload_inventory/:
+    post:
+      operationId: systems_upload_inventory_create
+      description: ViewSet for enterprise systems, Connector Studio, OAuth, and HRIS
+        CSV imports.
+      tags:
+      - systems
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/System'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/System'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/System'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/System'
+          description: ''
+  /api/token/refresh/:
+    post:
+      operationId: token_refresh_create
+      description: Refresh JWT access tokens from JSON `refresh` payload OR `HttpOnly`
+        `ohlad_refresh` cookie.
+      tags:
+      - token
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenRefresh'
+          description: ''
+  /api/users/:
+    get:
+      operationId: users_list
+      description: Tenant-isolated ViewSet for User directory reads, admin mutations,
+        login, MFA, and logout.
+      tags:
+      - users
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/User'
+          description: ''
+    post:
+      operationId: users_create
+      description: Tenant-isolated ViewSet for User directory reads, admin mutations,
+        login, MFA, and logout.
+      tags:
+      - users
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/User'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/User'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/User'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+  /api/users/{id}/:
+    get:
+      operationId: users_retrieve
+      description: Tenant-isolated ViewSet for User directory reads, admin mutations,
+        login, MFA, and logout.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this user.
+        required: true
+      tags:
+      - users
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+    put:
+      operationId: users_update
+      description: Tenant-isolated ViewSet for User directory reads, admin mutations,
+        login, MFA, and logout.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this user.
+        required: true
+      tags:
+      - users
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/User'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/User'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/User'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+    patch:
+      operationId: users_partial_update
+      description: Tenant-isolated ViewSet for User directory reads, admin mutations,
+        login, MFA, and logout.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this user.
+        required: true
+      tags:
+      - users
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedUser'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedUser'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedUser'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+    delete:
+      operationId: users_destroy
+      description: Tenant-isolated ViewSet for User directory reads, admin mutations,
+        login, MFA, and logout.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this user.
+        required: true
+      tags:
+      - users
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/users/{id}/reset_mfa/:
+    post:
+      operationId: users_reset_mfa_create
+      description: Tenant-isolated ViewSet for User directory reads, admin mutations,
+        login, MFA, and logout.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this user.
+        required: true
+      tags:
+      - users
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/User'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/User'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/User'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+  /api/users/login/:
+    post:
+      operationId: users_login_create
+      description: Tenant-isolated ViewSet for User directory reads, admin mutations,
+        login, MFA, and logout.
+      tags:
+      - users
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Login'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Login'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Login'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Login'
+          description: ''
+  /api/users/login_mfa/:
+    post:
+      operationId: users_login_mfa_create
+      description: Tenant-isolated ViewSet for User directory reads, admin mutations,
+        login, MFA, and logout.
+      tags:
+      - users
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MFALogin'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/MFALogin'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/MFALogin'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MFALogin'
+          description: ''
+  /api/users/logout/:
+    post:
+      operationId: users_logout_create
+      description: Tenant-isolated ViewSet for User directory reads, admin mutations,
+        login, MFA, and logout.
+      tags:
+      - users
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/User'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/User'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/User'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+  /api/users/me/:
+    get:
+      operationId: users_me_retrieve
+      description: Tenant-isolated ViewSet for User directory reads, admin mutations,
+        login, MFA, and logout.
+      tags:
+      - users
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+    patch:
+      operationId: users_me_partial_update
+      description: Tenant-isolated ViewSet for User directory reads, admin mutations,
+        login, MFA, and logout.
+      tags:
+      - users
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedUser'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedUser'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedUser'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+  /api/users/token/refresh/:
+    post:
+      operationId: users_token_refresh_create
+      description: Refresh JWT access tokens from JSON `refresh` payload OR `HttpOnly`
+        `ohlad_refresh` cookie.
+      tags:
+      - users
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenRefresh'
+          description: ''
+  /api/users/totp/disable/:
+    post:
+      operationId: users_totp_disable_create
+      description: Tenant-isolated ViewSet for User directory reads, admin mutations,
+        login, MFA, and logout.
+      tags:
+      - users
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TOTPCode'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TOTPCode'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TOTPCode'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TOTPCode'
+          description: ''
+  /api/users/totp/setup/:
+    post:
+      operationId: users_totp_setup_create
+      description: Tenant-isolated ViewSet for User directory reads, admin mutations,
+        login, MFA, and logout.
+      tags:
+      - users
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/User'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/User'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/User'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+  /api/users/totp/verify/:
+    post:
+      operationId: users_totp_verify_create
+      description: Tenant-isolated ViewSet for User directory reads, admin mutations,
+        login, MFA, and logout.
+      tags:
+      - users
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TOTPCode'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TOTPCode'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TOTPCode'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TOTPCode'
+          description: ''
+  /api/verifications/:
+    get:
+      operationId: verifications_list
+      description: Read-only ViewSet allowing Security Analysts to approve or reject
+        AI extractions.
+      tags:
+      - verifications
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ExtractionVerification'
+          description: ''
+  /api/verifications/{id}/:
+    get:
+      operationId: verifications_retrieve
+      description: Read-only ViewSet allowing Security Analysts to approve or reject
+        AI extractions.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this extraction verification.
+        required: true
+      tags:
+      - verifications
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExtractionVerification'
+          description: ''
+  /api/verifications/{id}/approve/:
+    post:
+      operationId: verifications_approve_create
+      description: Human analyst approves the AI extraction (tenant-isolated via get_object).
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this extraction verification.
+        required: true
+      tags:
+      - verifications
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExtractionVerification'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ExtractionVerification'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ExtractionVerification'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExtractionVerification'
+          description: ''
+  /api/verifications/{id}/reject/:
+    post:
+      operationId: verifications_reject_create
+      description: Human analyst rejects the AI extraction and notifies the Slack
+        thread.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this extraction verification.
+        required: true
+      tags:
+      - verifications
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExtractionVerification'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ExtractionVerification'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ExtractionVerification'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExtractionVerification'
+          description: ''
+  /api/webhooks/:
+    get:
+      operationId: webhooks_list
+      description: Tenant-isolated ViewSet for outbound notifications (admin-only
+        writes).
+      tags:
+      - webhooks
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Webhook'
+          description: ''
+    post:
+      operationId: webhooks_create
+      description: Tenant-isolated ViewSet for outbound notifications (admin-only
+        writes).
+      tags:
+      - webhooks
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Webhook'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Webhook'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Webhook'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Webhook'
+          description: ''
+  /api/webhooks/{id}/:
+    get:
+      operationId: webhooks_retrieve
+      description: Tenant-isolated ViewSet for outbound notifications (admin-only
+        writes).
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this webhook.
+        required: true
+      tags:
+      - webhooks
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Webhook'
+          description: ''
+    put:
+      operationId: webhooks_update
+      description: Tenant-isolated ViewSet for outbound notifications (admin-only
+        writes).
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this webhook.
+        required: true
+      tags:
+      - webhooks
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Webhook'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Webhook'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Webhook'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Webhook'
+          description: ''
+    patch:
+      operationId: webhooks_partial_update
+      description: Tenant-isolated ViewSet for outbound notifications (admin-only
+        writes).
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this webhook.
+        required: true
+      tags:
+      - webhooks
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedWebhook'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedWebhook'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedWebhook'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Webhook'
+          description: ''
+    delete:
+      operationId: webhooks_destroy
+      description: Tenant-isolated ViewSet for outbound notifications (admin-only
+        writes).
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this webhook.
+        required: true
+      tags:
+      - webhooks
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/webhooks/{id}/test/:
+    post:
+      operationId: webhooks_test_create
+      description: Send an SSRF-safe test ping to the configured outbound webhook
+        URL.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this webhook.
+        required: true
+      tags:
+      - webhooks
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Webhook'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Webhook'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Webhook'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Webhook'
+          description: ''
+  /api/webhooks/identity/{system_id}/:
+    post:
+      operationId: webhooks_identity_create
+      description: Cryptographically verified webhook receiver for Google Workspace
+        / Cloud Identity / IdPs.
+      parameters:
+      - in: path
+        name: system_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - webhooks
+      responses:
+        '200':
+          description: No response body
+  /api/webhooks/identity/{system_id}/simulate/:
+    post:
+      operationId: webhooks_identity_simulate_create
+      description: Authenticated admin-only tenant simulator for testing Google Workspace
+        JML webhooks.
+      parameters:
+      - in: path
+        name: system_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - webhooks
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/webhooks/jira/{system_id}/:
+    post:
+      operationId: webhooks_jira_create
+      description: Receives signed `jira:issue_updated` webhooks and triggers closed-loop
+        verification.
+      parameters:
+      - in: path
+        name: system_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - webhooks
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/webhooks/slack/:
+    post:
+      operationId: webhooks_slack_create
+      description: Webhook handler for Slack events.
+      tags:
+      - webhooks
+      responses:
+        '200':
+          description: No response body
+  /api/webhooks/slack/interactions/:
+    post:
+      operationId: webhooks_slack_interactions_create
+      description: Handle Slack slash commands, modal submissions, and interactive
+        JIT approval buttons.
+      tags:
+      - webhooks
+      responses:
+        '200':
+          description: No response body
+  /api/webhooks/teams/:
+    post:
+      operationId: webhooks_teams_create
+      description: Webhook handler for Microsoft Teams events (Phase 9.3 Hardened).
+      tags:
+      - webhooks
+      responses:
+        '200':
+          description: No response body
+components:
+  schemas:
+    ActionTypeEnum:
+      enum:
+      - PROVISION
+      - REVOKE
+      type: string
+      description: |-
+        * `PROVISION` - Provision Access
+        * `REVOKE` - Revoke Access
+    AiActionEnum:
+      enum:
+      - REVOKE
+      - APPROVE
+      - DOWNGRADE
+      - GRANT
+      type: string
+      description: |-
+        * `REVOKE` - Revoke
+        * `APPROVE` - Approve
+        * `DOWNGRADE` - Downgrade
+        * `GRANT` - Grant
+    AuditLog:
+      type: object
+      description: Read-only serializer for cryptographically hash-chained AuditLog
+        entries.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        actor_email:
+          type: string
+          format: email
+          readOnly: true
+        organization_id:
+          type: string
+          format: uuid
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        timestamp:
+          type: string
+          format: date-time
+          readOnly: true
+        event_type:
+          type: string
+          maxLength: 255
+        object_id:
+          type: string
+          maxLength: 255
+        outcome:
+          $ref: '#/components/schemas/OutcomeEnum'
+        metadata: {}
+        previous_hash:
+          type: string
+          readOnly: true
+        entry_hash:
+          type: string
+          readOnly: true
+        actor:
+          type: string
+          format: uuid
+          nullable: true
+        content_type:
+          type: integer
+      required:
+      - actor_email
+      - content_type
+      - created_at
+      - entry_hash
+      - event_type
+      - id
+      - object_id
+      - outcome
+      - previous_hash
+      - timestamp
+      - updated_at
+    Campaign:
+      type: object
+      description: Tenant-bound Campaign serializer.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        organization_id:
+          type: string
+          format: uuid
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        name:
+          type: string
+          maxLength: 255
+        total_users:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+        status:
+          $ref: '#/components/schemas/CampaignStatusEnum'
+        review_scope:
+          $ref: '#/components/schemas/ReviewScopeEnum'
+        metrics: {}
+        report_url:
+          type: string
+          format: uri
+          nullable: true
+          maxLength: 200
+        target_systems:
+          type: array
+          items:
+            type: integer
+      required:
+      - created_at
+      - id
+      - name
+      - target_systems
+      - updated_at
+    CampaignSchedule:
+      type: object
+      description: Tenant-bound CampaignSchedule serializer.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        organization_id:
+          type: string
+          format: uuid
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        name:
+          type: string
+          maxLength: 255
+        frequency:
+          $ref: '#/components/schemas/FrequencyEnum'
+        review_scope:
+          $ref: '#/components/schemas/ReviewScopeEnum'
+        last_run:
+          type: string
+          format: date-time
+          nullable: true
+        next_run:
+          type: string
+          format: date-time
+        is_active:
+          type: boolean
+        target_systems:
+          type: array
+          items:
+            type: integer
+      required:
+      - created_at
+      - frequency
+      - id
+      - name
+      - next_run
+      - target_systems
+      - updated_at
+    CampaignStatusEnum:
+      enum:
+      - DRAFT
+      - ACTIVE
+      - COMPLETED
+      type: string
+      description: |-
+        * `DRAFT` - Draft
+        * `ACTIVE` - Active
+        * `COMPLETED` - Completed
+    ConnectionMethodEnum:
+      enum:
+      - API
+      - MANUAL_UPLOAD
+      type: string
+      description: |-
+        * `API` - API
+        * `MANUAL_UPLOAD` - Manual Upload
+    ConnectorTypeEnum:
+      enum:
+      - AWS
+      - GCP
+      - GOOGLE_WORKSPACE
+      - AZURE_AD
+      - ATLASSIAN
+      - ZOOM
+      - AMPLITUDE
+      - GONG
+      - SALESFORCE
+      - SLACK
+      - S3_CSV
+      - DISCONNECTED
+      - JIRA
+      - SERVICENOW
+      - GITHUB
+      - GITLAB
+      - CLOUDFLARE
+      - HEYMARKET
+      - CHILIPIPER
+      - CLAUDE
+      - HRIS_CSV
+      - CUSTOM_REST
+      - SCIM
+      type: string
+      description: |-
+        * `AWS` - AWS
+        * `GCP` - GCP
+        * `GOOGLE_WORKSPACE` - Google Workspace
+        * `AZURE_AD` - Azure AD (Entra ID)
+        * `ATLASSIAN` - Atlassian
+        * `ZOOM` - Zoom
+        * `AMPLITUDE` - Amplitude
+        * `GONG` - Gong.io
+        * `SALESFORCE` - Salesforce
+        * `SLACK` - Slack
+        * `S3_CSV` - S3 CSV File
+        * `DISCONNECTED` - Disconnected
+        * `JIRA` - Jira
+        * `SERVICENOW` - ServiceNow
+        * `GITHUB` - GitHub
+        * `GITLAB` - GitLab
+        * `CLOUDFLARE` - Cloudflare
+        * `HEYMARKET` - Heymarket
+        * `CHILIPIPER` - Chili Piper
+        * `CLAUDE` - Claude.ai (Anthropic Admin)
+        * `HRIS_CSV` - HRIS CSV (Rippling/Workday/Agnostic)
+        * `CUSTOM_REST` - Declarative REST Connector
+        * `SCIM` - SCIM 2.0
+    DiscoveredSystem:
+      type: object
+      description: Serializer for shadow systems discovered via cloud/SaaS hubs.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 255
+        external_id:
+          type: string
+          maxLength: 255
+        system_type:
+          type: string
+          maxLength: 100
+        source_system:
+          type: string
+          readOnly: true
+        status:
+          $ref: '#/components/schemas/DiscoveredSystemStatusEnum'
+        discovered_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - discovered_at
+      - external_id
+      - id
+      - name
+      - source_system
+      - system_type
+    DiscoveredSystemStatusEnum:
+      enum:
+      - PENDING
+      - IGNORED
+      - ONBOARDED
+      type: string
+      description: |-
+        * `PENDING` - Pending Review
+        * `IGNORED` - Ignored
+        * `ONBOARDED` - Onboarded to Ohlad
+    DriftAlert:
+      type: object
+      description: Serializer for out-of-band privilege drift alerts.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        system_name:
+          type: string
+          readOnly: true
+        organization_id:
+          type: string
+          format: uuid
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        user_email:
+          type: string
+          format: email
+          readOnly: true
+        access_level:
+          type: string
+          readOnly: true
+        risk_level:
+          $ref: '#/components/schemas/RiskLevelEnum'
+        status:
+          $ref: '#/components/schemas/DriftAlertStatusEnum'
+        detected_at:
+          type: string
+          format: date-time
+          readOnly: true
+        details:
+          type: string
+          readOnly: true
+        system:
+          type: integer
+          readOnly: true
+      required:
+      - access_level
+      - created_at
+      - details
+      - detected_at
+      - id
+      - system
+      - system_name
+      - updated_at
+      - user_email
+    DriftAlertStatusEnum:
+      enum:
+      - OPEN
+      - INVESTIGATING
+      - RESOLVED
+      type: string
+      description: |-
+        * `OPEN` - Open
+        * `INVESTIGATING` - Investigating
+        * `RESOLVED` - Resolved
+    EnforcementModeEnum:
+      enum:
+      - DRY_RUN
+      - REQUIRE_APPROVAL
+      - AUTO_ENFORCE
+      type: string
+      description: |-
+        * `DRY_RUN` - Shadow Dry-Run (Plan Only)
+        * `REQUIRE_APPROVAL` - Queue for Analyst Approval
+        * `AUTO_ENFORCE` - Automatic Provisioning/Revocation
+    ExtractionVerification:
+      type: object
+      description: Read-only serializer for staged AI evidence extractions.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        system_name:
+          type: string
+          readOnly: true
+        evidence_url:
+          type: string
+          format: uri
+          readOnly: true
+          nullable: true
+        extracted_data:
+          readOnly: true
+        metadata:
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/ExtractionVerificationStatusEnum'
+          readOnly: true
+        verified_by:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        verified_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - evidence_url
+      - extracted_data
+      - id
+      - metadata
+      - status
+      - system_name
+      - verified_at
+      - verified_by
+    ExtractionVerificationStatusEnum:
+      enum:
+      - PENDING
+      - APPROVED
+      - REJECTED
+      type: string
+      description: |-
+        * `PENDING` - Pending Verification
+        * `APPROVED` - Approved
+        * `REJECTED` - Rejected
+    FrequencyEnum:
+      enum:
+      - DAILY
+      - WEEKLY
+      - MONTHLY
+      - QUARTERLY
+      - SEMI_ANNUAL
+      type: string
+      description: |-
+        * `DAILY` - Daily
+        * `WEEKLY` - Weekly
+        * `MONTHLY` - Monthly
+        * `QUARTERLY` - Quarterly
+        * `SEMI_ANNUAL` - Semi-Annual
+    GlobalPolicy:
+      type: object
+      description: Tenant-bound serializer for CISO Global Policies (prevents org_id
+        forgery).
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        organization_id:
+          type: string
+          format: uuid
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        name:
+          type: string
+          maxLength: 255
+        description:
+          type: string
+          nullable: true
+        rule_type:
+          $ref: '#/components/schemas/RuleTypeEnum'
+        enforcement_mode:
+          $ref: '#/components/schemas/EnforcementModeEnum'
+        restricted_department:
+          type: string
+          nullable: true
+          description: Department to which this rule applies
+          maxLength: 255
+        restricted_role:
+          type: string
+          nullable: true
+          description: Target role or IdP group (e.g. 'Admin' or 'eng-github@corp.com')
+          maxLength: 255
+        is_active:
+          type: boolean
+        target_system:
+          type: integer
+          nullable: true
+      required:
+      - created_at
+      - id
+      - name
+      - updated_at
+    LifecycleAction:
+      type: object
+      description: Read-only serializer for JML LifecycleAction queue items.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        user_email:
+          type: string
+          format: email
+          readOnly: true
+        system_name:
+          type: string
+          readOnly: true
+        organization_id:
+          type: string
+          format: uuid
+          nullable: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        action_type:
+          $ref: '#/components/schemas/ActionTypeEnum'
+        trigger:
+          $ref: '#/components/schemas/TriggerEnum'
+        external_user_id:
+          type: string
+          maxLength: 255
+        access_level:
+          type: string
+          maxLength: 255
+        status:
+          $ref: '#/components/schemas/LifecycleActionStatusEnum'
+        dry_run:
+          type: boolean
+        reason:
+          type: string
+        ticket_id:
+          type: string
+          nullable: true
+          maxLength: 100
+        approved_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        executed_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        execution_log:
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        user:
+          type: string
+          format: uuid
+        system:
+          type: integer
+        policy:
+          type: integer
+          nullable: true
+        approved_by:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+      required:
+      - action_type
+      - approved_at
+      - approved_by
+      - created_at
+      - executed_at
+      - execution_log
+      - external_user_id
+      - id
+      - system
+      - system_name
+      - trigger
+      - updated_at
+      - user
+      - user_email
+    LifecycleActionStatusEnum:
+      enum:
+      - DRY_RUN_PLANNED
+      - PENDING_APPROVAL
+      - APPROVED
+      - EXECUTED
+      - RECONCILED
+      - ESCALATED_TO_JIRA
+      - LOCKED_BY_GUARDRAIL
+      - REJECTED
+      - FAILED
+      type: string
+      description: |-
+        * `DRY_RUN_PLANNED` - Shadow Dry-Run Planned
+        * `PENDING_APPROVAL` - Pending Analyst Approval
+        * `APPROVED` - Approved for Execution
+        * `EXECUTED` - Executed Successfully
+        * `RECONCILED` - Verified Reconciled
+        * `ESCALATED_TO_JIRA` - Escalated to ITSM Ticket
+        * `LOCKED_BY_GUARDRAIL` - Locked: Blast-Radius Guardrail
+        * `REJECTED` - Rejected
+        * `FAILED` - Execution Failed
+    Login:
+      type: object
+      description: Validates email/password login credentials without logging plaintext
+        secrets.
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          writeOnly: true
+      required:
+      - email
+      - password
+    MFALogin:
+      type: object
+      description: Validates email, password, and 6-digit RFC 6238 TOTP code.
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          writeOnly: true
+        totpCode:
+          type: string
+          writeOnly: true
+          maxLength: 6
+          minLength: 6
+      required:
+      - email
+      - password
+      - totpCode
+    Organization:
+      type: object
+      description: Serializer for tenant Organization configuration.
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 255
+        slack_notification_channel:
+          type: string
+          nullable: true
+          description: Default Slack channel for updates
+          maxLength: 50
+        teams_notification_channel:
+          type: string
+          nullable: true
+          description: Default MS Teams channel URL or ID
+          maxLength: 255
+        teams_tenant_id:
+          type: string
+          nullable: true
+          description: Azure/Teams Tenant ID
+          maxLength: 100
+        teams_client_id:
+          type: string
+          nullable: true
+          description: MS Teams App Client ID
+          maxLength: 100
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - name
+      - updated_at
+    OutcomeEnum:
+      enum:
+      - SUCCESS
+      - FAILURE
+      type: string
+      description: |-
+        * `SUCCESS` - Success
+        * `FAILURE` - Failure
+    PatchedCampaign:
+      type: object
+      description: Tenant-bound Campaign serializer.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        organization_id:
+          type: string
+          format: uuid
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        name:
+          type: string
+          maxLength: 255
+        total_users:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+        status:
+          $ref: '#/components/schemas/CampaignStatusEnum'
+        review_scope:
+          $ref: '#/components/schemas/ReviewScopeEnum'
+        metrics: {}
+        report_url:
+          type: string
+          format: uri
+          nullable: true
+          maxLength: 200
+        target_systems:
+          type: array
+          items:
+            type: integer
+    PatchedCampaignSchedule:
+      type: object
+      description: Tenant-bound CampaignSchedule serializer.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        organization_id:
+          type: string
+          format: uuid
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        name:
+          type: string
+          maxLength: 255
+        frequency:
+          $ref: '#/components/schemas/FrequencyEnum'
+        review_scope:
+          $ref: '#/components/schemas/ReviewScopeEnum'
+        last_run:
+          type: string
+          format: date-time
+          nullable: true
+        next_run:
+          type: string
+          format: date-time
+        is_active:
+          type: boolean
+        target_systems:
+          type: array
+          items:
+            type: integer
+    PatchedDriftAlert:
+      type: object
+      description: Serializer for out-of-band privilege drift alerts.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        system_name:
+          type: string
+          readOnly: true
+        organization_id:
+          type: string
+          format: uuid
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        user_email:
+          type: string
+          format: email
+          readOnly: true
+        access_level:
+          type: string
+          readOnly: true
+        risk_level:
+          $ref: '#/components/schemas/RiskLevelEnum'
+        status:
+          $ref: '#/components/schemas/DriftAlertStatusEnum'
+        detected_at:
+          type: string
+          format: date-time
+          readOnly: true
+        details:
+          type: string
+          readOnly: true
+        system:
+          type: integer
+          readOnly: true
+    PatchedGlobalPolicy:
+      type: object
+      description: Tenant-bound serializer for CISO Global Policies (prevents org_id
+        forgery).
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        organization_id:
+          type: string
+          format: uuid
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        name:
+          type: string
+          maxLength: 255
+        description:
+          type: string
+          nullable: true
+        rule_type:
+          $ref: '#/components/schemas/RuleTypeEnum'
+        enforcement_mode:
+          $ref: '#/components/schemas/EnforcementModeEnum'
+        restricted_department:
+          type: string
+          nullable: true
+          description: Department to which this rule applies
+          maxLength: 255
+        restricted_role:
+          type: string
+          nullable: true
+          description: Target role or IdP group (e.g. 'Admin' or 'eng-github@corp.com')
+          maxLength: 255
+        is_active:
+          type: boolean
+        target_system:
+          type: integer
+          nullable: true
+    PatchedOrganization:
+      type: object
+      description: Serializer for tenant Organization configuration.
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 255
+        slack_notification_channel:
+          type: string
+          nullable: true
+          description: Default Slack channel for updates
+          maxLength: 50
+        teams_notification_channel:
+          type: string
+          nullable: true
+          description: Default MS Teams channel URL or ID
+          maxLength: 255
+        teams_tenant_id:
+          type: string
+          nullable: true
+          description: Azure/Teams Tenant ID
+          maxLength: 100
+        teams_client_id:
+          type: string
+          nullable: true
+          description: MS Teams App Client ID
+          maxLength: 100
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedSystem:
+      type: object
+      description: System serializer enforcing write-only encrypted credentials (never
+        returned in API reads).
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        accounts:
+          type: array
+          items:
+            $ref: '#/components/schemas/SystemAccount'
+        has_credentials:
+          type: boolean
+          readOnly: true
+        credentials:
+          writeOnly: true
+        organization_id:
+          type: string
+          format: uuid
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        name:
+          type: string
+          maxLength: 255
+        type:
+          $ref: '#/components/schemas/TypeEnum'
+        connector_type:
+          $ref: '#/components/schemas/ConnectorTypeEnum'
+        external_id:
+          type: string
+          nullable: true
+          description: ID in the external system (e.g. AWS Account ID)
+          maxLength: 255
+        status:
+          $ref: '#/components/schemas/SystemStatusEnum'
+        connection_method:
+          $ref: '#/components/schemas/ConnectionMethodEnum'
+        system_owner_email:
+          type: string
+          format: email
+          nullable: true
+          maxLength: 254
+        system_owner_slack_id:
+          type: string
+          nullable: true
+          maxLength: 50
+        csv_template_url:
+          type: string
+          format: uri
+          nullable: true
+          maxLength: 200
+        last_sync:
+          type: string
+          format: date-time
+          nullable: true
+        is_system_of_truth:
+          type: boolean
+        config: {}
+    PatchedSystemAccount:
+      type: object
+      description: Serializer for child cloud/SaaS accounts under a System.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        system:
+          type: integer
+        account_id:
+          type: string
+          description: The unique identifier for the account (e.g., AWS Account ID,
+            GCP Project ID).
+          maxLength: 255
+        name:
+          type: string
+          maxLength: 255
+        status:
+          $ref: '#/components/schemas/SystemAccountStatusEnum'
+        metadata: {}
+    PatchedUser:
+      type: object
+      description: Tenant-aware User serializer preventing role self-promotion and
+        secret exposure.
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        password:
+          type: string
+          writeOnly: true
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        name:
+          type: string
+          maxLength: 255
+        role:
+          $ref: '#/components/schemas/RoleEnum'
+        organization_id:
+          type: string
+          format: uuid
+          nullable: true
+        slack_id:
+          type: string
+          nullable: true
+          maxLength: 50
+        department:
+          type: string
+          nullable: true
+          maxLength: 255
+        title:
+          type: string
+          nullable: true
+          maxLength: 255
+        manager_email:
+          type: string
+          format: email
+          nullable: true
+          maxLength: 254
+        permissions: {}
+        totp_enabled:
+          type: boolean
+          readOnly: true
+        is_active:
+          type: boolean
+    PatchedWebhook:
+      type: object
+      description: Tenant-bound Webhook serializer with outbound SSRF validation.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        organization_id:
+          type: string
+          format: uuid
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        name:
+          type: string
+          maxLength: 120
+        service:
+          type: string
+          maxLength: 40
+        url:
+          type: string
+          format: uri
+          maxLength: 200
+        events: {}
+        is_active:
+          type: boolean
+        last_triggered_at:
+          type: string
+          format: date-time
+          nullable: true
+    PendingDeprovisioning:
+      type: object
+      description: Read-only serializer for PendingDeprovisioning strong-gate items.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        recommendation:
+          type: integer
+          readOnly: true
+        user_name:
+          type: string
+          readOnly: true
+        user_email:
+          type: string
+          readOnly: true
+        system_name:
+          type: string
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/PendingDeprovisioningStatusEnum'
+          readOnly: true
+        approved_by:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        approved_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        requested_at:
+          type: string
+          format: date-time
+          readOnly: true
+        execution_log:
+          readOnly: true
+      required:
+      - approved_at
+      - approved_by
+      - execution_log
+      - id
+      - recommendation
+      - requested_at
+      - status
+      - system_name
+      - user_email
+      - user_name
+    PendingDeprovisioningStatusEnum:
+      enum:
+      - PENDING
+      - APPROVED
+      - REJECTED
+      - EXECUTED
+      - FAILED
+      - LOCKED_BY_GUARDRAIL
+      - REMEDIATION_FAILED
+      type: string
+      description: |-
+        * `PENDING` - Pending Approval
+        * `APPROVED` - Approved for Execution
+        * `REJECTED` - Rejected
+        * `EXECUTED` - Executed Successfully
+        * `FAILED` - Execution Failed
+        * `LOCKED_BY_GUARDRAIL` - Locked: Bulk Threshold Exceeded
+        * `REMEDIATION_FAILED` - Reconciliation Failed
+    Recommendation:
+      type: object
+      description: Tenant-bound Recommendation serializer supporting both HRIS-matched
+        and orphan accounts.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        user_email:
+          type: string
+          readOnly: true
+        user_name:
+          type: string
+          readOnly: true
+        system_name:
+          type: string
+          readOnly: true
+        organization_id:
+          type: string
+          format: uuid
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        access_level:
+          type: string
+          maxLength: 255
+        is_privileged:
+          type: boolean
+          readOnly: true
+        ai_action:
+          $ref: '#/components/schemas/AiActionEnum'
+        ai_citation:
+          type: string
+        matching_evidence:
+          nullable: true
+        status:
+          $ref: '#/components/schemas/RecommendationStatusEnum'
+        reviewed_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        expires_at:
+          type: string
+          format: date-time
+          nullable: true
+          description: For temporary approvals
+        remediation_verified:
+          type: boolean
+          readOnly: true
+        remediated_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        remediation_ticket_id:
+          type: string
+          readOnly: true
+          nullable: true
+        user_id_external:
+          type: string
+          nullable: true
+          maxLength: 255
+        campaign:
+          type: integer
+          readOnly: true
+        system:
+          type: integer
+          readOnly: true
+          nullable: true
+        user:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        reviewer:
+          type: string
+          format: uuid
+          nullable: true
+      required:
+      - access_level
+      - ai_action
+      - ai_citation
+      - campaign
+      - created_at
+      - id
+      - is_privileged
+      - remediated_at
+      - remediation_ticket_id
+      - remediation_verified
+      - reviewed_at
+      - system
+      - system_name
+      - updated_at
+      - user
+      - user_email
+      - user_name
+    RecommendationStatusEnum:
+      enum:
+      - PENDING
+      - APPROVED_AI
+      - APPROVED_MANUAL
+      - REJECTED
+      - PENDING_DEPROVISIONING
+      - DEPROVISIONED
+      type: string
+      description: |-
+        * `PENDING` - Pending
+        * `APPROVED_AI` - Approved by AI
+        * `APPROVED_MANUAL` - Approved Manually
+        * `REJECTED` - Rejected
+        * `PENDING_DEPROVISIONING` - Pending Deprovisioning
+        * `DEPROVISIONED` - Access Removed
+    ReviewScopeEnum:
+      enum:
+      - ALL_ACCESS
+      - PRIVILEGED_ONLY
+      type: string
+      description: |-
+        * `ALL_ACCESS` - All Access
+        * `PRIVILEGED_ONLY` - Privileged Access Only
+    RiskLevelEnum:
+      enum:
+      - LOW
+      - MEDIUM
+      - HIGH
+      - CRITICAL
+      type: string
+      description: |-
+        * `LOW` - Low
+        * `MEDIUM` - Medium
+        * `HIGH` - High
+        * `CRITICAL` - Critical
+    RoleEnum:
+      enum:
+      - GLOBAL_ADMIN
+      - COMPANY_ADMIN
+      - ANALYST
+      - EMPLOYEE
+      type: string
+      description: |-
+        * `GLOBAL_ADMIN` - Global Admin
+        * `COMPANY_ADMIN` - Company Admin
+        * `ANALYST` - Analyst
+        * `EMPLOYEE` - Employee
+    RuleTypeEnum:
+      enum:
+      - DENY
+      - MANDATORY
+      - BIRTHRIGHT
+      - LEAVER_REVOKE
+      type: string
+      description: |-
+        * `DENY` - Deny Access
+        * `MANDATORY` - Mandatory Access
+        * `BIRTHRIGHT` - Joiner/Mover Birthright Grant
+        * `LEAVER_REVOKE` - Leaver Cross-System Kill-Switch
+    System:
+      type: object
+      description: System serializer enforcing write-only encrypted credentials (never
+        returned in API reads).
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        accounts:
+          type: array
+          items:
+            $ref: '#/components/schemas/SystemAccount'
+        has_credentials:
+          type: boolean
+          readOnly: true
+        credentials:
+          writeOnly: true
+        organization_id:
+          type: string
+          format: uuid
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        name:
+          type: string
+          maxLength: 255
+        type:
+          $ref: '#/components/schemas/TypeEnum'
+        connector_type:
+          $ref: '#/components/schemas/ConnectorTypeEnum'
+        external_id:
+          type: string
+          nullable: true
+          description: ID in the external system (e.g. AWS Account ID)
+          maxLength: 255
+        status:
+          $ref: '#/components/schemas/SystemStatusEnum'
+        connection_method:
+          $ref: '#/components/schemas/ConnectionMethodEnum'
+        system_owner_email:
+          type: string
+          format: email
+          nullable: true
+          maxLength: 254
+        system_owner_slack_id:
+          type: string
+          nullable: true
+          maxLength: 50
+        csv_template_url:
+          type: string
+          format: uri
+          nullable: true
+          maxLength: 200
+        last_sync:
+          type: string
+          format: date-time
+          nullable: true
+        is_system_of_truth:
+          type: boolean
+        config: {}
+      required:
+      - created_at
+      - has_credentials
+      - id
+      - name
+      - status
+      - type
+      - updated_at
+    SystemAccount:
+      type: object
+      description: Serializer for child cloud/SaaS accounts under a System.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        system:
+          type: integer
+        account_id:
+          type: string
+          description: The unique identifier for the account (e.g., AWS Account ID,
+            GCP Project ID).
+          maxLength: 255
+        name:
+          type: string
+          maxLength: 255
+        status:
+          $ref: '#/components/schemas/SystemAccountStatusEnum'
+        metadata: {}
+      required:
+      - account_id
+      - id
+      - name
+    SystemAccountStatusEnum:
+      enum:
+      - ACTIVE
+      - INACTIVE
+      type: string
+      description: |-
+        * `ACTIVE` - Active
+        * `INACTIVE` - Inactive
+    SystemStatusEnum:
+      enum:
+      - ACTIVE
+      - INACTIVE
+      - SYNCING
+      type: string
+      description: |-
+        * `ACTIVE` - Active
+        * `INACTIVE` - Inactive
+        * `SYNCING` - Syncing
+    TOTPCode:
+      type: object
+      description: Validates a 6-digit TOTP verification code for enrollment or disablement.
+      properties:
+        code:
+          type: string
+          maxLength: 6
+          minLength: 6
+      required:
+      - code
+    TokenRefresh:
+      type: object
+      properties:
+        access:
+          type: string
+          readOnly: true
+        refresh:
+          type: string
+      required:
+      - access
+      - refresh
+    TriggerEnum:
+      enum:
+      - JOINER
+      - MOVER
+      - LEAVER
+      - CAMPAIGN
+      - POLICY
+      type: string
+      description: |-
+        * `JOINER` - New Hire (Joiner)
+        * `MOVER` - Role/Department Change (Mover)
+        * `LEAVER` - Termination/Offboarding (Leaver)
+        * `CAMPAIGN` - Access Review Campaign
+        * `POLICY` - Manual/Policy Trigger
+    TypeEnum:
+      enum:
+      - HRIS
+      - SAAS
+      - CSV
+      - TICKETING
+      type: string
+      description: |-
+        * `HRIS` - HRIS
+        * `SAAS` - SaaS
+        * `CSV` - CSV Upload
+        * `TICKETING` - Ticketing System
+    User:
+      type: object
+      description: Tenant-aware User serializer preventing role self-promotion and
+        secret exposure.
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        password:
+          type: string
+          writeOnly: true
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        name:
+          type: string
+          maxLength: 255
+        role:
+          $ref: '#/components/schemas/RoleEnum'
+        organization_id:
+          type: string
+          format: uuid
+          nullable: true
+        slack_id:
+          type: string
+          nullable: true
+          maxLength: 50
+        department:
+          type: string
+          nullable: true
+          maxLength: 255
+        title:
+          type: string
+          nullable: true
+          maxLength: 255
+        manager_email:
+          type: string
+          format: email
+          nullable: true
+          maxLength: 254
+        permissions: {}
+        totp_enabled:
+          type: boolean
+          readOnly: true
+        is_active:
+          type: boolean
+      required:
+      - email
+      - id
+      - name
+      - role
+      - totp_enabled
+    Webhook:
+      type: object
+      description: Tenant-bound Webhook serializer with outbound SSRF validation.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        organization_id:
+          type: string
+          format: uuid
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        name:
+          type: string
+          maxLength: 120
+        service:
+          type: string
+          maxLength: 40
+        url:
+          type: string
+          format: uri
+          maxLength: 200
+        events: {}
+        is_active:
+          type: boolean
+        last_triggered_at:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - created_at
+      - id
+      - updated_at
+      - url
+  securitySchemes:
+    jwtAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

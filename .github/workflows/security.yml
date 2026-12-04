@@ -1,0 +1,123 @@
+name: Ohlad Enterprise Security Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  security-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38 # v5.4.0
+        with:
+          python-version: '3.13'
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a # v4.2.0
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Audit Python Dependencies (pip-audit)
+        run: |
+          python -m pip install --upgrade pip
+          pip install pip-audit
+          pip-audit -r backend/requirements.txt
+
+      - name: Install Dependencies
+        run: |
+          pip install -r backend/requirements.txt
+          pip install -e packages/cli -e packages/mcp-server
+          pip install bandit semgrep cyclonedx-bom ruff
+
+      - name: Run SAST Scans (Bandit & Semgrep)
+        run: |
+          chmod +x scripts/ci/security_scan.sh
+          bash scripts/ci/security_scan.sh
+
+      - name: Run Unit, Integration & CLI Tests
+        env:
+          DJANGO_SETTINGS_MODULE: "config.settings"
+          SECRET_KEY: "ci-test-secret-key-with-sufficient-entropy-for-jwt-signing"
+          DATABASE_URL: "sqlite:///:memory:"
+          PYTHONPATH: "${{ github.workspace }}/backend:${{ github.workspace }}/packages/cli:${{ github.workspace }}/packages/mcp-server"
+        run: |
+          export FIELD_ENCRYPTION_KEY="$(python3 -c 'from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())')"
+          pytest
+          python3 backend/manage.py spectacular --file /tmp/schema.yml --validate
+          if [ -f AGENT_CONTEXT.md ]; then
+            python3 scripts/ci/generate_agent_context.py
+            git diff --exit-code AGENT_CONTEXT.md
+          fi
+
+      - name: Run Frontend Unit Tests & Production Build
+        working-directory: frontend
+        run: |
+          npm ci
+          npm test -- --run
+          npm run build
+
+      - name: Generate CycloneDX SBOM
+        run: |
+          cd backend
+          cyclonedx-py requirements requirements.txt --output-format json --output-file bom.json
+
+      - name: Upload SBOM Artifact
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08 # v4.6.0
+        with:
+          name: ohlad-sbom
+          path: backend/bom.json
+
+  dast-scan:
+    needs: security-audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Spin up Docker Stack
+        run: |
+          cat <<'EOF' > .env
+          SECRET_KEY=ci-dast-ephemeral-secret-key-with-sufficient-entropy-0123456789
+          FIELD_ENCRYPTION_KEY=N2ZtX0Z0S0x3S0JtWjVzOHpYclV3Y0R6S0x3S0JtWjU=
+          POSTGRES_DB=ohlad
+          POSTGRES_USER=ohlad
+          POSTGRES_PASSWORD=ci-postgres-password
+          REDIS_PASSWORD=ci-redis-password
+          ALLOWED_HOSTS=localhost,127.0.0.1,backend
+          AI_PROVIDER=none
+          EOF
+          docker compose up -d --build db redis backend
+          docker compose ps
+
+      - name: Wait for Backend to be Healthy
+        run: |
+          timeout 90s bash -c 'until curl -sf http://localhost:8000/api/health/ready/; do sleep 2; done'
+
+      - name: Run Schemathesis API Fuzzing (DAST)
+        run: |
+          # Pull and run the Schemathesis fuzzer against our running endpoint
+          docker run --network="host" schemathesis/schemathesis:stable run \
+            http://localhost:8000/api/schema/ \
+            --checks all
+
+      - name: Run OWASP ZAP Baseline Scan (DAST)
+        run: |
+          # Run the ZAP Baseline Scan to check for headers and configurations
+          docker run --network="host" -t ghcr.io/zaproxy/zaproxy:stable zap-baseline.py \
+            -t http://localhost:8000 \
+            -r zap_report.html
+
+      - name: Archive DAST Report
+        if: always()
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08 # v4.6.0
+        with:
+          name: dast-zap-report
+          path: zap_report.html
